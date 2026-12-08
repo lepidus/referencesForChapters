@@ -20,13 +20,11 @@ class ChapterCitationDAO extends DAO
             $chapterCitation->setSequence($lastSeq ? $lastSeq + 1 : 1);
         }
 
-        DB::table($this->table)->insert([
+        return DB::table($this->table)->insertGetId([
             'chapter_id' => $chapterCitation->getChapterId(),
             'raw_citation' => $chapterCitation->getRawCitation(),
             'seq' => $chapterCitation->getSequence()
-        ]);
-
-        return $this->getInsertId();
+        ], 'chapter_citation_id');
     }
 
     public function getByChapterId($chapterId)
